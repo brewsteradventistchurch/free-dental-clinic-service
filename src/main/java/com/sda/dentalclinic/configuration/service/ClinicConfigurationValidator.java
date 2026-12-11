@@ -1,6 +1,6 @@
 package com.sda.dentalclinic.configuration.service;
 
-import com.sda.dentalclinic.configuration.model.ClinicConfiguration;
+import com.sda.dentalclinic.configuration.model.*;
 import org.springframework.stereotype.Component;
 
 import java.util.HashSet;
@@ -22,7 +22,7 @@ public class ClinicConfigurationValidator {
     }
 
     private void validateServices(
-            List<ClinicConfiguration.Service> services) {
+            List<ClinicService> services) {
 
         if (services == null) {
             return;
@@ -30,7 +30,7 @@ public class ClinicConfigurationValidator {
 
         Set<String> ids = new HashSet<>();
 
-        for (ClinicConfiguration.Service service : services) {
+        for (ClinicService service : services) {
 
             requireId(service.getId(), "Service");
 
@@ -63,8 +63,8 @@ public class ClinicConfigurationValidator {
     }
 
     private void validateProviders(
-            List<ClinicConfiguration.Provider> providers,
-            List<ClinicConfiguration.Service> services) {
+            List<Provider> providers,
+            List<ClinicService> services) {
 
         if (providers == null) {
             return;
@@ -75,14 +75,14 @@ public class ClinicConfigurationValidator {
         Set<String> serviceIds = new HashSet<>();
 
         if (services != null) {
-            for (ClinicConfiguration.Service service : services) {
+            for (ClinicService service : services) {
                 if (service.getId() != null) {
                     serviceIds.add(service.getId());
                 }
             }
         }
 
-        for (ClinicConfiguration.Provider provider : providers) {
+        for (Provider provider : providers) {
             requireId(provider.getId(), "Provider");
             requireName(provider.getName(), "Provider", provider.getId());
 
@@ -124,7 +124,7 @@ public class ClinicConfigurationValidator {
     }
 
     private void validateServiceAreas(
-            List<ClinicConfiguration.ServiceArea> serviceAreas) {
+            List<ServiceArea> serviceAreas) {
 
         if (serviceAreas == null) {
             return;
@@ -132,7 +132,7 @@ public class ClinicConfigurationValidator {
 
         Set<String> ids = new HashSet<>();
 
-        for (ClinicConfiguration.ServiceArea serviceArea
+        for (ServiceArea serviceArea
                 : serviceAreas) {
 
             requireId(serviceArea.getId(), "Service area");
@@ -153,7 +153,7 @@ public class ClinicConfigurationValidator {
     }
 
     private void validateBookingStatuses(
-            List<ClinicConfiguration.BookingStatus> bookingStatuses) {
+            List<BookingStatus> bookingStatuses) {
 
         if (bookingStatuses == null) {
             return;
@@ -161,7 +161,7 @@ public class ClinicConfigurationValidator {
 
         Set<String> ids = new HashSet<>();
 
-        for (ClinicConfiguration.BookingStatus bookingStatus
+        for (BookingStatus bookingStatus
                 : bookingStatuses) {
 
             requireId(

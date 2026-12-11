@@ -1,7 +1,8 @@
 package com.sda.dentalclinic.configuration.controller;
 
 import com.sda.dentalclinic.configuration.dto.ClinicConfigurationResponse;
-import com.sda.dentalclinic.configuration.model.ClinicConfiguration;
+import com.sda.dentalclinic.configuration.dto.UpdateStatesRequest;
+import com.sda.dentalclinic.configuration.model.*;
 import com.sda.dentalclinic.configuration.service.ClinicConfigurationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -24,7 +25,7 @@ public class ClinicConfigurationController {
 
     @PutMapping("/services")
     public Mono<ClinicConfigurationResponse> updateServices(
-            @RequestBody List<ClinicConfiguration.Service> services) {
+            @RequestBody List<ClinicService> services) {
 
         return configurationService.updateServices(services)
                 .map(ClinicConfigurationResponse::from);
@@ -32,7 +33,7 @@ public class ClinicConfigurationController {
 
     @PutMapping("/providers")
     public Mono<ClinicConfigurationResponse> updateProviders(
-            @RequestBody List<ClinicConfiguration.Provider> providers) {
+            @RequestBody List<Provider> providers) {
 
         return configurationService.updateProviders(providers)
                 .map(ClinicConfigurationResponse::from);
@@ -40,7 +41,7 @@ public class ClinicConfigurationController {
 
     @PutMapping("/service-areas")
     public Mono<ClinicConfigurationResponse> updateServiceAreas(
-            @RequestBody List<ClinicConfiguration.ServiceArea> serviceAreas) {
+            @RequestBody List<ServiceArea> serviceAreas) {
 
         return configurationService.updateServiceAreas(serviceAreas)
                 .map(ClinicConfigurationResponse::from);
@@ -48,7 +49,7 @@ public class ClinicConfigurationController {
 
     @PutMapping("/booking-statuses")
     public Mono<ClinicConfigurationResponse> updateBookingStatuses(
-            @RequestBody List<ClinicConfiguration.BookingStatus> bookingStatuses) {
+            @RequestBody List<BookingStatus> bookingStatuses) {
 
         return configurationService.updateBookingStatuses(bookingStatuses)
                 .map(ClinicConfigurationResponse::from);
@@ -56,7 +57,7 @@ public class ClinicConfigurationController {
 
     @PutMapping("/request-sources")
     public Mono<ClinicConfigurationResponse> updateRequestSources(
-            @RequestBody List<String> requestSources) {
+            @RequestBody List<RequestSource> requestSources) {
 
         return configurationService.updateRequestSources(requestSources)
                 .map(ClinicConfigurationResponse::from);
@@ -64,15 +65,23 @@ public class ClinicConfigurationController {
 
     @PutMapping("/preferred-languages")
     public Mono<ClinicConfigurationResponse> updatePreferredLanguages(
-            @RequestBody List<String> preferredLanguages) {
+            @RequestBody List<Language> preferredLanguages) {
 
         return configurationService.updatePreferredLanguages(preferredLanguages)
                 .map(ClinicConfigurationResponse::from);
     }
 
+    @PutMapping("/states")
+    public Mono<ClinicConfigurationResponse> updateStates(
+            @RequestBody UpdateStatesRequest request) {
+
+        return configurationService.updateStates(request.getStates(), request.getDefaultState())
+                .map(ClinicConfigurationResponse::from);
+    }
+
     @PutMapping("/community-follow-ups")
     public Mono<ClinicConfigurationResponse> updateCommunityFollowUps(
-            @RequestBody List<String> communityFollowUps) {
+            @RequestBody List<FollowUp> communityFollowUps) {
 
         return configurationService.updateCommunityFollowUps(communityFollowUps)
                 .map(ClinicConfigurationResponse::from);

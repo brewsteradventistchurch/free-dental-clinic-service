@@ -1,6 +1,6 @@
 package com.sda.dentalclinic.configuration.service;
 
-import com.sda.dentalclinic.configuration.model.ClinicConfiguration;
+import com.sda.dentalclinic.configuration.model.*;
 import com.sda.dentalclinic.configuration.repository.ClinicConfigurationRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -27,7 +27,7 @@ public class ClinicConfigurationServiceImpl
 
     @Override
     public Mono<ClinicConfiguration> updateServices(
-            List<ClinicConfiguration.Service> services) {
+            List<ClinicService> services) {
 
         return update(configuration ->
                 configuration.setServices(copyList(services)));
@@ -35,7 +35,7 @@ public class ClinicConfigurationServiceImpl
 
     @Override
     public Mono<ClinicConfiguration> updateProviders(
-            List<ClinicConfiguration.Provider> providers) {
+            List<Provider> providers) {
 
         return update(configuration ->
                 configuration.setProviders(copyList(providers)));
@@ -43,7 +43,7 @@ public class ClinicConfigurationServiceImpl
 
     @Override
     public Mono<ClinicConfiguration> updateServiceAreas(
-            List<ClinicConfiguration.ServiceArea> serviceAreas) {
+            List<ServiceArea> serviceAreas) {
 
         return update(configuration ->
                 configuration.setServiceAreas(copyList(serviceAreas)));
@@ -51,7 +51,7 @@ public class ClinicConfigurationServiceImpl
 
     @Override
     public Mono<ClinicConfiguration> updateBookingStatuses(
-            List<ClinicConfiguration.BookingStatus> bookingStatuses) {
+            List<BookingStatus> bookingStatuses) {
 
         return update(configuration ->
                 configuration.setBookingStatuses(copyList(bookingStatuses)));
@@ -59,7 +59,7 @@ public class ClinicConfigurationServiceImpl
 
     @Override
     public Mono<ClinicConfiguration> updateRequestSources(
-            List<String> requestSources) {
+            List<RequestSource> requestSources) {
 
         return update(configuration ->
                 configuration.setRequestSources(copyList(requestSources)));
@@ -67,15 +67,31 @@ public class ClinicConfigurationServiceImpl
 
     @Override
     public Mono<ClinicConfiguration> updatePreferredLanguages(
-            List<String> preferredLanguages) {
+            List<Language> preferredLanguages) {
 
         return update(configuration ->
-                configuration.setPreferredLanguages(copyList(preferredLanguages)));
+                configuration.setLanguages(copyList(preferredLanguages)));
+    }
+
+    @Override
+    public Mono<ClinicConfiguration> updateStates(
+            List<USState> states,
+            USState defaultState) {
+
+        return update(configuration -> {
+            if (states != null) {
+                configuration.setStates(copyList(states));
+            }
+
+            if (defaultState != null) {
+                configuration.setDefaultState(defaultState);
+            }
+        });
     }
 
     @Override
     public Mono<ClinicConfiguration> updateCommunityFollowUps(
-            List<String> communityFollowUps) {
+            List<FollowUp> communityFollowUps) {
 
         return update(configuration ->
                 configuration.setCommunityFollowUps(copyList(communityFollowUps)));

@@ -1,6 +1,7 @@
 package com.sda.dentalclinic.scheduling.service;
 
-import com.sda.dentalclinic.configuration.model.ClinicConfiguration;
+import com.sda.dentalclinic.configuration.model.Provider;
+import com.sda.dentalclinic.configuration.model.ServiceArea;
 import com.sda.dentalclinic.configuration.service.ClinicConfigurationService;
 import com.sda.dentalclinic.scheduling.model.ServiceAreaAssignment;
 import com.sda.dentalclinic.scheduling.repository.ServiceAreaAssignmentRepository;
@@ -44,7 +45,7 @@ public class ServiceAreaAssignmentServiceImpl
         return configurationService.getConfiguration()
                 .flatMap(configuration -> {
 
-                    ClinicConfiguration.ServiceArea serviceArea =
+                    ServiceArea serviceArea =
                             configuration.getServiceAreas()
                                     .stream()
                                     .filter(area ->
@@ -71,7 +72,7 @@ public class ServiceAreaAssignmentServiceImpl
                         );
                     }
 
-                    ClinicConfiguration.Provider provider =
+                    Provider provider =
                             configuration.getProviders()
                                     .stream()
                                     .filter(item ->

@@ -1,6 +1,6 @@
 package com.sda.dentalclinic.configuration.service;
 
-import com.sda.dentalclinic.configuration.model.ClinicConfiguration;
+import com.sda.dentalclinic.configuration.model.*;
 import reactor.core.publisher.Mono;
 
 import java.util.List;
@@ -10,23 +10,28 @@ public interface ClinicConfigurationService {
     Mono<ClinicConfiguration> getConfiguration();
 
     Mono<ClinicConfiguration> updateServices(
-            List<ClinicConfiguration.Service> services);
+            List<ClinicService> services);
 
     Mono<ClinicConfiguration> updateProviders(
-            List<ClinicConfiguration.Provider> providers);
+            List<Provider> providers);
 
     Mono<ClinicConfiguration> updateServiceAreas(
-            List<ClinicConfiguration.ServiceArea> serviceAreas);
+            List<ServiceArea> serviceAreas);
 
     Mono<ClinicConfiguration> updateBookingStatuses(
-            List<ClinicConfiguration.BookingStatus> bookingStatuses);
+            List<BookingStatus> bookingStatuses);
 
     Mono<ClinicConfiguration> updateRequestSources(
-            List<String> requestSources);
+            List<RequestSource> requestSources);
 
     Mono<ClinicConfiguration> updatePreferredLanguages(
-            List<String> preferredLanguages);
+            List<Language> preferredLanguages);
+
+    Mono<ClinicConfiguration> updateStates(
+            List<USState> states,
+            USState defaultState
+    );
 
     Mono<ClinicConfiguration> updateCommunityFollowUps(
-            List<String> communityFollowUps);
+            List<FollowUp> communityFollowUps);
 }

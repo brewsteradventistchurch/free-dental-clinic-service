@@ -8,7 +8,7 @@ package com.sda.dentalclinic.appointment.service;
 import com.sda.dentalclinic.appointment.dto.AppointmentRequest;
 import com.sda.dentalclinic.appointment.model.Appointment;
 import com.sda.dentalclinic.appointment.repository.AppointmentRepository;
-import com.sda.dentalclinic.configuration.model.ClinicConfiguration;
+import com.sda.dentalclinic.configuration.model.*;
 import com.sda.dentalclinic.configuration.service.ClinicConfigurationService;
 import com.sda.dentalclinic.scheduling.model.ProviderAvailability;
 import com.sda.dentalclinic.scheduling.model.ServiceAreaAssignment;
@@ -21,7 +21,6 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.time.LocalDate;
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -205,7 +204,7 @@ public class AppointmentServiceImpl
             ClinicConfiguration configuration,
             AppointmentRequest request) {
 
-        ClinicConfiguration.Service service =
+        ClinicService service =
                 configuration.getServices()
                         .stream()
                         .filter(item ->
@@ -225,7 +224,7 @@ public class AppointmentServiceImpl
             );
         }
 
-        ClinicConfiguration.ServiceArea serviceArea =
+        ServiceArea serviceArea =
                 configuration.getServiceAreas()
                         .stream()
                         .filter(item ->
@@ -245,7 +244,7 @@ public class AppointmentServiceImpl
             );
         }
 
-        ClinicConfiguration.BookingStatus bookingStatus =
+        BookingStatus bookingStatus =
                 configuration.getBookingStatuses()
                         .stream()
                         .filter(item ->
@@ -294,7 +293,7 @@ public class AppointmentServiceImpl
         return configurationService.getConfiguration()
                 .flatMap(configuration -> {
 
-                    ClinicConfiguration.Provider provider =
+                    Provider provider =
                             configuration.getProviders()
                                     .stream()
                                     .filter(item ->
@@ -461,12 +460,12 @@ public class AppointmentServiceImpl
 
     private record ResolvedAssignment(
             ServiceAreaAssignment assignment,
-            ClinicConfiguration.Service service,
+            ClinicService service,
             String providerId) {
 
         private ResolvedAssignment(
                 ServiceAreaAssignment assignment,
-                ClinicConfiguration.Service service) {
+                ClinicService service) {
 
             this(
                     assignment,

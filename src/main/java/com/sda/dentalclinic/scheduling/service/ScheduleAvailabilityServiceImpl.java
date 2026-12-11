@@ -3,6 +3,9 @@ package com.sda.dentalclinic.scheduling.service;
 import com.sda.dentalclinic.appointment.model.Appointment;
 import com.sda.dentalclinic.appointment.repository.AppointmentRepository;
 import com.sda.dentalclinic.configuration.model.ClinicConfiguration;
+import com.sda.dentalclinic.configuration.model.ClinicService;
+import com.sda.dentalclinic.configuration.model.Provider;
+import com.sda.dentalclinic.configuration.model.ServiceArea;
 import com.sda.dentalclinic.configuration.service.ClinicConfigurationService;
 import com.sda.dentalclinic.scheduling.model.ProviderAvailability;
 import com.sda.dentalclinic.scheduling.model.ServiceAreaAssignment;
@@ -102,7 +105,7 @@ public class ScheduleAvailabilityServiceImpl
             return false;
         }
 
-        for (ClinicConfiguration.ServiceArea serviceArea :
+        for (ServiceArea serviceArea :
                 configuration.getServiceAreas()) {
 
             if (!serviceArea.isActive()) {
@@ -127,7 +130,7 @@ public class ScheduleAvailabilityServiceImpl
                 continue;
             }
 
-            ClinicConfiguration.Provider provider =
+            Provider provider =
                     configuration.getProviders()
                             .stream()
                             .filter(item ->
@@ -160,10 +163,10 @@ public class ScheduleAvailabilityServiceImpl
                 continue;
             }
 
-            List<ClinicConfiguration.Service> services =
+            List<ClinicService> services =
                     configuration.getServices()
                             .stream()
-                            .filter(ClinicConfiguration.Service::isActive)
+                            .filter(ClinicService::isActive)
                             .filter(service ->
                                     provider.getServiceIds()
                                             .contains(
@@ -172,7 +175,7 @@ public class ScheduleAvailabilityServiceImpl
                             )
                             .toList();
 
-            for (ClinicConfiguration.Service service :
+            for (ClinicService service :
                     services) {
 
                 int durationMinutes =

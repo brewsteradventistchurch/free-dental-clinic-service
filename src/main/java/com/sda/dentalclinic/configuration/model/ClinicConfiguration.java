@@ -31,7 +31,7 @@ public class ClinicConfiguration {
     private Long version;
 
     @Builder.Default
-    private List<Service> services = new ArrayList<>();
+    private List<ClinicService> services = new ArrayList<>();
 
     @Builder.Default
     private List<Provider> providers = new ArrayList<>();
@@ -43,114 +43,19 @@ public class ClinicConfiguration {
     private List<BookingStatus> bookingStatuses = new ArrayList<>();
 
     @Builder.Default
-    private List<String> requestSources = new ArrayList<>();
+    private List<RequestSource> requestSources = new ArrayList<>();
 
     @Builder.Default
-    private List<String> preferredLanguages = new ArrayList<>();
+    private List<Language> languages = new ArrayList<>();
 
     @Builder.Default
-    private List<String> communityFollowUps = new ArrayList<>();
+    private List<USState> states = new ArrayList<>();
+
+    private USState defaultState;
+
+    @Builder.Default
+    private List<FollowUp> communityFollowUps = new ArrayList<>();
 
     @LastModifiedDate
     private Instant updatedAt;
-
-
-    // -------------------------------------------------------------------------
-    // Services
-    // -------------------------------------------------------------------------
-
-    @Getter
-    @Setter
-    @Builder
-    @NoArgsConstructor
-    @AllArgsConstructor
-    public static class Service {
-
-        private String id;
-
-        private String name;
-
-        /**
-         * Default appointment duration in minutes.
-         * The scheduler may eventually allow an administrator
-         * to override this per appointment when appropriate.
-         */
-        private int defaultDurationMinutes;
-
-        private boolean active;
-
-        /**
-         * Controls the order in which services are displayed.
-         */
-        private int displayOrder;
-    }
-
-
-    // -------------------------------------------------------------------------
-    // Providers
-    // -------------------------------------------------------------------------
-
-    @Getter
-    @Setter
-    @Builder
-    @NoArgsConstructor
-    @AllArgsConstructor
-    public static class Provider {
-
-        private String id;
-
-        private String name;
-
-        /**
-         * Services this provider is qualified/configured to perform.
-         */
-        @Builder.Default
-        private List<String> serviceIds = new ArrayList<>();
-
-        private boolean active;
-
-        private int displayOrder;
-    }
-
-
-    // -------------------------------------------------------------------------
-    // Service Areas
-    // -------------------------------------------------------------------------
-
-    @Getter
-    @Setter
-    @Builder
-    @NoArgsConstructor
-    @AllArgsConstructor
-    public static class ServiceArea {
-
-        private String id;
-
-        private String name;
-
-        private boolean active;
-
-        private int displayOrder;
-    }
-
-
-    // -------------------------------------------------------------------------
-    // Booking Statuses
-    // -------------------------------------------------------------------------
-
-    @Getter
-    @Setter
-    @Builder
-    @NoArgsConstructor
-    @AllArgsConstructor
-    public static class BookingStatus {
-
-        private String id;
-
-        private String name;
-
-        private boolean active;
-
-        private int displayOrder;
-    }
 }

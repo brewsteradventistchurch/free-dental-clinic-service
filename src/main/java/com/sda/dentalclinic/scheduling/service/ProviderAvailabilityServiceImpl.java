@@ -1,6 +1,6 @@
 package com.sda.dentalclinic.scheduling.service;
 
-import com.sda.dentalclinic.configuration.model.ClinicConfiguration;
+import com.sda.dentalclinic.configuration.model.Provider;
 import com.sda.dentalclinic.configuration.service.ClinicConfigurationService;
 import com.sda.dentalclinic.scheduling.model.ProviderAvailability;
 import com.sda.dentalclinic.scheduling.repository.ProviderAvailabilityRepository;
@@ -180,7 +180,7 @@ public class ProviderAvailabilityServiceImpl
         return configurationService.getConfiguration()
                 .flatMap(configuration -> {
 
-                    ClinicConfiguration.Provider provider =
+                    Provider provider =
                             configuration.getProviders()
                                     .stream()
                                     .filter(item ->
